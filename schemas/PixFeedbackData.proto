@@ -1,0 +1,247 @@
+// schemas/proto/autonome/PixFeedback.proto
+
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+package autonome;
+
+message PixFeedbackData {
+    // The timestamp when the vehicle data was recorded.
+    google.protobuf.Timestamp timestamp = 1;
+
+    // A unique identifier for the frame of the data.
+    uint64 frame_id = 2;
+
+    // Message representing the Battery Management System (BMS) data.
+    message BMS {
+        // Voltage of the battery (in volts).
+        float battery_lead_acid_voltage = 1;
+
+        // Current being drawn from or supplied to the battery (in amperes).
+        float battery_current = 2;
+
+        // Overall voltage of the battery system (in volts).
+        float battery_voltage = 3;
+
+        // State of Charge (SOC) of the battery, represented as a percentage.
+        float battery_soc = 4;
+    }
+
+    // A report of the Battery Management System (BMS) data.
+    BMS bms_report = 3;
+
+    // Message representing the wheel speed data.
+    message WheelSpeed {
+        // Speed of the rear-right wheel (in meters per second).
+        float wheel_speed_rr_mps = 1;
+
+        // Speed of the rear-left wheel (in meters per second).
+        float wheel_speed_rl_mps = 2;
+
+        // Speed of the front-right wheel (in meters per second).
+        float wheel_speed_fr_mps = 3;
+
+        // Speed of the front-left wheel (in meters per second).
+        float wheel_speed_fl_mps = 4;
+    }
+
+    // A report of the wheel speed data.
+    WheelSpeed wheel_speed_report = 4;
+
+    // Message representing the Vehicle Control Unit (VCU) data.
+    message VCU {
+        // Current working state of the car
+        // 0x7: crash
+        // 0x6: error
+        // 0x5: E-stop
+        // 0x4: work
+        // 0x3: 3
+        // 0x2: 2
+        // 0x1: 1
+        // 0x0: init
+        uint64 car_work_state = 1;
+
+        // Current power state of the car.
+        // 0x2: READY
+        // 0x1: ON
+        // 0x0: OFF
+        uint64 car_power_state = 2;
+
+        // Actual state of the headlight.
+        // 0x1: ON
+        // 0x0: OFF
+        uint64 headlight_actual = 3;
+
+        // Actual state of the brake light.
+        // 0x1: ON
+        // 0x0: OFF
+        uint64 brake_light_actual = 4;
+
+        // Actual state of the turn light.
+        // 0x3: Hazard_Warning_Lampsts_ON
+        // 0x2: Right_Turnlampsts_ON
+        // 0x1: Left_Turnlampsts_ON
+        // 0x0: Turnlampsts_OFF
+        uint64 turn_light_actual = 5;
+
+        // Vehicle error code representing specific faults or issues.
+        // 0-255
+        uint64 vehicle_err_code = 6;
+
+        // Current drive mode status
+        // 0x1: Speed Drive Mode
+        // 0x0: Throttle Paddle Drive Mode
+        uint64 drive_mode_status = 7;
+
+        // Current steering mode status
+        // 0x2: Sync Direction Steer Mode
+        // 0x1: Non Direction Steer Mode
+        // 0x0: Standard Steer Mode
+        uint64 steer_mode_status = 8;
+
+        // Current vehicle mode state
+        // 0x3: Standby Mode
+        // 0x2: Emergency Mode
+        // 0x1: Auto Mode
+        // 0x0: Manual Remote Mode
+        uint64 vehicle_mode_state = 9;
+
+        // Front crash state of the vehicle
+        // 0x1: Crash Event
+        // 0x0: No Event
+        uint64 vehicle_front_crash_state = 10;
+
+        // Back crash state of the vehicle
+        // 0x1: Crash Event
+        // 0x0: No Event
+        uint64 back_crash_state = 11;
+
+        // Vehicle acceleration (in meters per second squared)
+        float vehicle_acc_mps2 = 12;
+
+        // Current vehicle speed (in meters per second)
+        float vehicle_speed_mps = 13;
+    }
+
+    // A report of the Vehicle Control Unit (VCU) data
+    VCU vcu_report = 5;
+
+    // Message representing the parking state of the vehicle
+    message Park {
+        // Actual parking state
+        // 0x1: Parking_trigger
+        // 0x0: Release
+        uint64 parking_actual = 1;
+
+        // Fault state related to parking system
+        // 0x1: Fault
+        // 0x0: No Fault
+        uint64 park_flt = 2;
+    }
+
+    // A report of the parking state data
+    Park park_report = 6;
+
+    // Message representing the gear state of the vehicle
+    message Gear {
+        // Fault state related to gear system
+        // 0x1: Fault
+        // 0x0: No Fault
+        uint64 gear_flt = 1;
+
+        // Actual gear state
+        // 0x4: DRIVE
+        // 0x3: NEUTRAL
+        // 0x2: REVERSE
+        // 0x1: PARK
+        // 0x0: INVALID
+        uint64 gear_actual = 2;
+    }
+
+    // A report of the gear state data.
+    Gear gear_report = 7;
+
+    // Message representing the brake system data.
+    message Brake {
+        // Actual brake pedal pressure or position (e.g., percentage).
+        float brake_pedal_actual = 1;
+
+        // Fault state related to brake system
+        // 0x1: Brake system communication fault
+        // 0x0: No fault
+        uint64 brake_flt2 = 2;
+
+        // Another fault state related to the brake system
+        // 0x1: Brake system hardware fault
+        // 0x0: No fault
+        uint64 brake_flt1 = 3;
+
+        // Brake enable state
+        // 0x3: Standby
+        // 0x2: Takeover
+        // 0x1: Auto
+        // 0x0: Manual
+        uint64 brake_en_state = 4;
+    }
+
+    // A report of the brake system data.
+    Brake brake_report = 8;
+
+    // Message representing the throttle system data.
+    message Throttle {
+        // Actual throttle pedal position (e.g., percentage of full throttle).
+        float drive_throttle_pedal_actual = 1;
+
+        // Fault state related to throttle system
+        // 0x1: Drive system comunication fault
+        // 0x0: No fault
+        uint64 drive_flt2 = 2;
+
+        // Another fault state related to the throttle system
+        // 0x1: Drive system hardware fault
+        // 0x0: No fault
+        uint64 drive_flt1 = 3;
+
+        // Throttle enable state
+        // 0x3: Standby
+        // 0x2: Takeover
+        // 0x1: Auto
+        // 0x0: Manual
+        uint64 drive_en_state = 4;
+    }
+
+    // A report of the throttle system data.
+    Throttle throttle_report = 9;
+
+    // Message representing the steering system data.
+    message Steering {
+        // Actual rear steering angle (in radians).
+        float steer_angle_rear_actual_rad = 1;
+
+        // Actual steering angle speed (in radian per second).
+        float steer_angle_speed_actual_rps = 2;
+
+        // Fault state related to steering system
+        // 0x1: Steer system communication fault
+        // 0x0: No fault
+        uint64 steer_flt2 = 3;
+
+        // Another fault state related to steering system
+        // 0x1: Steer system hardware fault
+        // 0x0: No fault
+        uint64 steer_flt1 = 4;
+
+        // Steering enable state
+        // 0x3: Standby
+        // 0x2: Takeover
+        // 0x1: Auto
+        // 0x0: Manual
+        uint64 steer_en_state = 5;
+
+        // Actual steering angle (in radians).
+        float steer_angle_actual_rad = 6;
+    }
+
+    // A report of the steering system data.
+    Steering steering_report = 10;
+}

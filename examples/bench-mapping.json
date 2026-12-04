@@ -1,0 +1,10 @@
+{
+  "feedback_message": "BenchFeedback",
+  "speed_signal": "Speed",
+  "wheel_angle_signal": "WheelAngle",
+  "command_message": "BenchCommand",
+  "acceleration_signal": "AccelerationRequest",
+  "wheel_angle_request_signal": "WheelAngleRequest",
+  "request_counter": "RequestCounter",
+  "feedback_counter": "FeedbackCounter"
+}

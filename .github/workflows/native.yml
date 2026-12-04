@@ -1,0 +1,45 @@
+name: Native build and tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+
+  linux-transports:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install eCAL and protobuf
+        run: |
+          curl --fail --location --show-error --silent \
+            https://github.com/eclipse-ecal/ecal/releases/download/v6.1.1/ecal_6.1.1-noble_amd64.deb \
+            --output /tmp/vehicle-ecal.deb
+          echo 'fe68188ecf48db98ac28e1917261769b2372418de0e1d92a9c74c79596c30e34  /tmp/vehicle-ecal.deb' | sha256sum -c
+          sudo apt-get update
+          sudo apt-get install -y /tmp/vehicle-ecal.deb libprotobuf-dev protobuf-compiler
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DVEHICLE_INTERFACE_WITH_ECAL=ON -DVEHICLE_INTERFACE_WITH_PROTOBUF=ON
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+      - name: Run the synthetic vcan bench
+        run: |
+          if ! sudo modprobe vcan; then
+            sudo apt-get install -y "linux-modules-extra-$(uname -r)"
+            sudo modprobe vcan
+          fi
+          sudo ip link add dev vcan0 type vcan
+          sudo ip link set dev vcan0 up
+          ./build/vehicle_can_smoke examples vcan0

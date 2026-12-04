@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+package autonome;
+
+message Benchmarking {
+    google.protobuf.Timestamp sensor_source_time = 1;
+    google.protobuf.Timestamp process_start_time = 2;
+    repeated google.protobuf.Timestamp data_receive_ack_time = 3;
+    google.protobuf.Timestamp publish_time = 4;
+    string module_name = 5;
+    uint64 process_id = 6;
+}
+
+// use the above proto with repeated keyword
+// repreated Benchmarking benchmarking = 1;

@@ -1,0 +1,5 @@
+communication_mode: local
+registration:
+  loopback: true
+  local:
+    transport_type: shm

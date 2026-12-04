@@ -1,0 +1,23 @@
+VERSION "Synthetic test fixture"
+NS_ :
+BS_:
+BU_: Bench
+
+BO_ 291 MotorolaFeedback: 8 Bench
+ SG_ Speed : 7|16@0+ (0.1,0) [0|100] "m/s" Bench
+ SG_ Angle : 23|16@0- (0.25,2) [-10|10] "rad" Bench
+
+BO_ 2147483940 MultiplexFeedback: 8 Bench
+ SG_ Root M : 0|4@1+ (1,0) [0|15] "" Bench
+ SG_ Child m2M : 4|4@1+ (1,0) [0|15] "" Bench
+ SG_ Speed m3 : 8|16@1+ (0.01,0) [0|100] "m/s" Bench
+ SG_ Angle m3 : 24|32@1- (1,0) [-1|1] "rad" Bench
+
+BO_ 293 CanFdFeedback: 12 Bench
+ SG_ Speed : 64|16@1+ (0.01,0) [0|100] "m/s" Bench
+ SG_ Angle : 80|16@1- (0.001,0) [-1|1] "rad" Bench
+
+SG_MUL_VAL_ 2147483940 Child Root 2-2;
+SG_MUL_VAL_ 2147483940 Speed Child 3-4, 6-6;
+SG_MUL_VAL_ 2147483940 Angle Child 3-4, 6-6;
+SIG_VALTYPE_ 2147483940 Angle : 1;

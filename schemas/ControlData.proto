@@ -1,0 +1,85 @@
+// schemas/proto/autonome/Control.proto
+
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "schemas/Benchmarking.proto";
+package autonome;
+
+// ControlData message contains information for controlling an autonomous vehicle
+message ControlData {
+    int64 frame_id = 1;  // Unique ID for the frame (or message) used for synchronization in a sequence of frames
+    google.protobuf.Timestamp timestamp = 2;  // Timestamp of when the control data was published
+
+    // Steering angle in radians (positive for right, negative for left)
+    float steer_rad = 3;
+    // Steering rate (rate of change of steering angle in radians per second)
+    float steering_rate_rps = 4;
+    // Throttle (0.0 - 1.0) where 0 means no throttle and 1 means full throttle
+    float throttle = 5;
+    // Brake force (0.0 - 1.0), where 0 means no braking and 1 means full braking
+    float brake = 6;
+    // Current speed in meters per second
+    float speed_mps = 7;
+    // Current acceleration in meters per second squared
+    float acceleration_mps2 = 8;
+
+    // Enum to represent the car's gear state
+    enum Gear {
+        G_LOWGEAR = 0;  // Parked gear
+        G_PARK = 1;     // Drive gear (forward movement)
+        G_REVERSE = 2;  // Neutral gear (no engagement with the engine)
+        G_NEUTRAL = 3;  // Reverse gear (backward movement)
+        G_DRIVE = 4;    // Low gear (typically for more torque)
+    }
+
+    Gear gear = 9;  // The current gear of the vehicle, using the GEAR enum
+
+    // Enum to represent the control mode for the vehicle
+    enum DriveMode {
+        DM_THROTTLE = 0;      // Control mode is based on throttle (focus on throttle position)
+        DM_SPEED = 1;         // Control mode is based on speed (focus on maintaining speed)
+        DM_ACCELERATION = 2;  // Control mode is based on acceleration (focus on acceleration rate)
+    }
+
+    DriveMode drive_mode = 10;  // The current drive mode of the vehicle, using the DriveMode enum
+
+    // Updated State of the vehicle
+    message TheoreticalPose {
+        float x_m = 1;
+        float y_m = 2;
+        float yaw_rad = 3;
+        float speed_mps = 4;
+    }
+    TheoreticalPose theoretical_pose = 11;  // Theoretical pose of the vehicle
+
+    // Point message represents a point along the trajectory
+    message Point {
+        double x_m = 1;        // x-coordinates of the trajectory (relative to the current position)
+        double y_m = 2;        // y-coordinates of the trajectory (relative to the current position)
+        double speed_mps = 3;  // speed values at each point along the trajectory (in meters per second)
+    }
+    Point target_point = 12;
+
+    // Unique ID of the trajectory associated with the control data
+    int64 trajectory_id = 13;
+
+    //   // SafetyLimits message defines the minimum and maximum limits for various control parameters
+    //   message SafetyLimits
+    //   {
+    //     float min_steering = 1;         // Minimum steering angle (in radians)
+    //     float max_steering = 2;         // Maximum steering angle (in radians)
+    //     float min_steering_rate = 3;    // Minimum rate of steering change (radians per second)
+    //     float max_steering_rate = 4;    // Maximum rate of steering change (radians per second)
+    //     float max_throttle = 5;         // Maximum throttle value (0.0 - 1.0)
+    //     float max_brake = 6;            // Maximum brake value (0.0 - 1.0)
+    //     float min_speed = 7;            // Minimum speed (in meters per second)
+    //     float max_speed = 8;            // Maximum speed (in meters per second)
+    //     float min_acceleration = 9;     // Minimum acceleration (in meters per second squared)
+    //     float max_acceleration = 10;    // Maximum acceleration (in meters per second squared)
+    //   }
+
+    //   SafetyLimits safety_limits = 11;  // The safety limits for the vehicle's control parameters
+
+    repeated Benchmarking benchmarking = 14;
+}

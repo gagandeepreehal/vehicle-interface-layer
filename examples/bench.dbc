@@ -1,0 +1,14 @@
+VERSION "Synthetic vehicle bench v1"
+NS_ :
+BS_:
+BU_: Harness Simulator
+
+BO_ 256 BenchCommand: 8 Harness
+ SG_ AccelerationRequest : 0|16@1- (0.01,0) [-3|3] "m/s2" Simulator
+ SG_ WheelAngleRequest : 16|16@1- (0.001,0) [-0.5|0.5] "rad" Simulator
+ SG_ RequestCounter : 32|8@1+ (1,0) [0|255] "" Simulator
+
+BO_ 257 BenchFeedback: 8 Simulator
+ SG_ Speed : 0|16@1+ (0.01,0) [0|100] "m/s" Harness
+ SG_ WheelAngle : 16|16@1- (0.001,0) [-0.5|0.5] "rad" Harness
+ SG_ FeedbackCounter : 32|8@1+ (1,0) [0|255] "" Harness
